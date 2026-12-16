@@ -347,9 +347,34 @@ posCurScreenP2:
    mov  rbp, rsp
    ;guardar el estado de los registros que se modifican en esta 
    ;subrutina y que no se utilizan para devolver valores.  
+   push rax
+   push rbx
+   push rcx
+   push rdx
+   
+   mov eax, esi
+   mov ecx, DimMatrix
+   div ecx		;eax/ecx - eax cociente edx resto
+   
+   ;rows
+   imul eax, 2
+   add eax, 10
+   mov edi, eax
+   
+   ;cols
+   imul edx, 4
+   add edx, 12
+   mov esi, edx
+   
+   call gotoxyP2
    
    
    posCurScreenP2_end:   
+    pop rdx
+    pop rcx
+    pop rbx
+    pop rax
+    
    ;restaurar el estado de los registros que se han guardado en la pila.
    
    mov rsp, rbp
