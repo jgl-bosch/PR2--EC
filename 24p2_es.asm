@@ -305,7 +305,7 @@ updateBoardP2:
    
    call gotoxyP2
    
-   mov dil, si		;movimientos restantes
+   mov dil, dl		;movimientos restantes
    
    call printchP2
       
