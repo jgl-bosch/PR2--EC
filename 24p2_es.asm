@@ -405,6 +405,32 @@ moveCursorP2:
    mov  rbp, rsp 
    ;guardar el estado de los registros que se modifican en esta 
    ;subrutina y que no se utilizan para devolver valores.  
+   push rbx
+   push rcx
+   push rdx
+   
+   mov eax, esi
+   mov ecx, DimMatrix
+   
+   div ecx		;eax/ecx - eax fila edx columna
+   
+   ;elegir direccion
+   cmp dil, "i"
+   je move_up
+   
+   cmp dil, "k"
+   je move_down
+   
+   cmp dil, "j"
+   je move_left
+   
+   cmp dil, "l"
+   je move_right
+   
+   ;input incorrecto
+   mov eax, esi
+   jmp moveCursorP2_end
+   
    
    
 
