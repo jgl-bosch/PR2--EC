@@ -252,10 +252,29 @@ updateBoardP2:
    mov  rbp, rsp
    ;guardar el estado de los registros que se modifican en esta 
    ;subrutina y que no se utilizan para devolver valores.  
+   push rax
+   push rbx
+   push rcx
+   push rdx
+   push r8
+   push r9
    
+   mov rcx, rdi		;direccion  de la matriz
+   mov rdx, rsi		;moviminetos que quedan para ordenar
+   mov rax, 10		;posicion inicial fila
+   mov rbx, 12		;posicion inicial columna
+   mov r8, 0		;contador columnas
+   mov r9, 0		;contador filas
    
       
    updateBoardP2_end:
+   
+   pop r9
+   pop r8
+   pop rdx
+   pop rcx
+   pop rbx
+   pop rax
    ;restaurar el estado de los registros que se han guardado en la pila.
    
    mov rsp, rbp
