@@ -431,7 +431,29 @@ moveCursorP2:
    mov eax, esi
    jmp moveCursorP2_end
    
+   ;mover arriba
+   move_up:
+    cmp eax, 1
+    jl moveCursorP2_end
+    
+    sub eax, 1
+    imul eax, DimMatrix
+    add eax, edx		;rax - parametro de salida
+    
+    jmp moveCursorP2_end
+    
+   ;mover abajo
+   move_down:
+   cmp eax, DimMatrix
+   jg moveCursorP2_end
    
+   add eax, 1
+   imul eax, DimMatrix
+   add eax, edx			;rax - parametro de salida
+   
+   jmp moveCursorP2_end
+   
+   ; mover 
    
 
    moveCursorP2_end:
