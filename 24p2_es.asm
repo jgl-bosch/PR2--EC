@@ -352,7 +352,7 @@ posCurScreenP2:
    push rcx
    push rdx
    
-   mov eax, esi
+   mov eax, edi
    mov ecx, DimMatrix
    div ecx		;eax/ecx - eax cociente edx resto
    
