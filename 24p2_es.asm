@@ -520,10 +520,100 @@ searchSpaceNextToP2:
    mov  rbp, rsp
    ;guardar el estado de los registros que se modifican en esta 
    ;subrutina y que no se utilizan para devolver valores.               
+   push rbx
+   push rcx
+   push rdx
+   push r8
+   push r9
    
+   mov rbx, rsi		;posicion original memoria matriz
+   
+   mov rax, rdi
+   mov ecx, DimMatrix
+   xor edx, edx		;vaciar registro datos basura
+   div ecx		;division eax/ecx - eax fila edx columna
+   
+   mov r8d, eax		;fila
+   mov r9d, edx		;columna
+   
+   mov rax, SizeMatrix
+   
+   ;comprobar arriba
+   look_up:
+    cmp r8d, 0
+    jle look_down
+    
+    ;comprobar espacio vacio
+    add rbx, rdi
+    mov dl, BYTE[rbx-DimMatrix]
+    cmp dl, " "
+    jne look_down
+    
+    ;cambiar poscion espacio
+    mov rax, rdi
+    sub eax, DimMatrix		;rax - parametro de salida
+    
+    jmp searchSpaceNextToP2_end
+    
+   ;comprobar abajo
+   look_down:
+    mov rbx, rsi
+    add rbx, rdi
+    
+    cmp r8d, DimMatrix-1
+    jge look_right
+    
+    mov dl, BYTE[rbx+DimMatrix]
+    cmp dl, " "
+    jne look_right
+    
+    ;cambair poscion espacio
+    mov rax, rdi
+    add eax, DimMatrix		;rax - parametro de salida
+    
+    jmp searchSpaceNextToP2_end
+    
+   ;comprobar derecha
+   look_right:
+    mov rbx, rsi
+    add rbx, rdi 
+    
+    cmp r9d, DimMatrix-1
+    jge look_left
+    
+    mov cl, BYTE[rbx+1]
+    cmp cl, " "
+    jne look_left
+    
+    ;cambiar poscion espacio
+    mov rax, rdi
+    add eax, 1		;rax - parametro de salida
+    
+    jmp searchSpaceNextToP2_end
+    
+   ;comprobar izquierda
+   look_left:
+    mov rbx, rsi
+    add rbx, rdi
+    
+    cmp r9d, 0
+    jle searchSpaceNextToP2_end
+    
+    mov cl, BYTE[rbx-1]
+    cmp cl, " "
+    jne searchSpaceNextToP2_end
+    
+    ;cambiar posicion espacio
+    mov rax, rdi
+    sub eax, 1		;rax - parametro de salida
    
   
    searchSpaceNextToP2_end:
+    pop r9
+    pop r8
+    pop rdx
+    pop rcx
+    pop rbx
    ;restaurar el estado de los registros que se han guardado en la pila.
    
    mov rsp, rbp
