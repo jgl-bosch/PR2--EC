@@ -260,21 +260,21 @@ updateBoardP2:
    push r9
    
    mov rcx, rdi		;direccion  de la matriz
-   mov rdx, rsi		;moviminetos que quedan para ordenar
-   mov rax, 10		;posicion inicial fila
-   mov rbx, 12		;posicion inicial columna
-   mov r8, 0		;contador columnas
-   mov r9, 0		;contador filas
+   mov edx, esi		;moviminetos que quedan para ordenar
+   mov eax, 10		;posicion inicial fila
+   mov ebx, 12		;posicion inicial columna
+   mov r8d, 0		;contador columnas
+   mov r9d, 0		;contador filas
    
    ;recorrer los valores de la matriz
    matrix_loop_row:
-	mov rbx, 12
-	mov r8, 0		;reiniciar contador columnas
+	mov ebx, 12
+	mov r8d, 0		;reiniciar contador columnas
 	
    matrix_loop_col:
 	
-	mov rdi, rax	;posicion fila
-	mov rsi, rbx	;posicion columna
+	mov edi, eax	;posicion fila
+	mov esi, ebx	;posicion columna
 	
 	call gotoxyP2
 	
@@ -283,25 +283,25 @@ updateBoardP2:
 	
 	call printchP2
 	
-	add rbx, 4		;cambiar columna
+	add ebx, 4		;cambiar columna
 	inc rcx			;siguiente posicion memoria
-	inc r8
+	inc r8d
 	
-	cmp r8, DimMatrix
+	cmp r8d, DimMatrix
 	jl matrix_loop_col
 	
-	add rax, 2		;cambiar fila
-	inc r9
+	add eax, 2		;cambiar fila
+	inc r9d
 	
-	cmp r9, DimMatrix
+	cmp r9d, DimMatrix
 	jl matrix_loop_row
    
    ;print movimientos restantes
-   mov rax, 21
-   mov rbx, 28
+   mov eax, 21
+   mov ebx, 28
    
-   mov rdi, rax		;posicion fila
-   mov rsi, rbx		;posicion columna
+   mov edi, eax		;posicion fila
+   mov esi, ebx		;posicion columna
    
    call gotoxyP2
    
