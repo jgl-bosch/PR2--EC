@@ -411,6 +411,7 @@ moveCursorP2:
    
    mov eax, esi
    mov ecx, DimMatrix
+   xor edx, edx
    
    div ecx		;eax/ecx - eax fila edx columna
    
@@ -428,13 +429,12 @@ moveCursorP2:
    je move_right
    
    ;input incorrecto
-   mov eax, esi
-   jmp moveCursorP2_end
+   jmp no_move
    
    ;mover arriba
    move_up:
     cmp eax, 1
-    jl moveCursorP2_end
+    jl no_move
     
     sub eax, 1
     imul eax, DimMatrix
@@ -445,7 +445,7 @@ moveCursorP2:
    ;mover abajo
    move_down:
     cmp eax, DimMatrix-1
-    jge moveCursorP2_end
+    jge no_move
    
     add eax, 1
     imul eax, DimMatrix
@@ -456,7 +456,7 @@ moveCursorP2:
    ;mover izquierda
    move_left:
     cmp edx, 1
-    jl moveCursorP2_end
+    jl no_move
     
     sub edx, 1
     imul eax, DimMatrix
@@ -467,12 +467,17 @@ moveCursorP2:
    ;mover derecha
    move_right:
     cmp edx, DimMatrix-1
-    jge moveCursorP2_end
+    jge no_move
     
     add edx, 1
     imul eax, DimMatrix
     add eax, edx			;rax - parametro de salida
     
+    jmp moveCursorP2_end
+    
+   ;no moverse si sobrepasa limites
+   no_move:
+    mov eax, esi
     jmp moveCursorP2_end
 
    moveCursorP2_end:
