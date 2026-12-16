@@ -266,6 +266,48 @@ updateBoardP2:
    mov r8, 0		;contador columnas
    mov r9, 0		;contador filas
    
+   ;recorrer los valores de la matriz
+   matrix_loop_row:
+	mov rbx, 12
+	mov r8, 0		;reiniciar contador columnas
+	
+   matrix_loop_col:
+	
+	mov rdi, rax	;posicion fila
+	mov rsi, rbx	;posicion columna
+	
+	call gotoxyP2
+	
+	mov r10b, [rcx]		;caracter
+	mov dil, r10b
+	
+	call printchP2
+	
+	add rbx, 4		;cambiar columna
+	inc rcx			;siguiente posicion memoria
+	inc r8
+	
+	cmp r8, DimMatrix
+	jl matrix_loop_col
+	
+	add rax, 2		;cambiar fila
+	inc r9
+	
+	cmp r9, DimMatrix
+	jl matrix_loop_row
+   
+   ;print movimientos restantes
+   mov rax, 21
+   mov rbx, 28
+   
+   mov rdi, rax		;posicion fila
+   mov rsi, rbx		;posicion columna
+   
+   call gotoxyP2
+   
+   mov dil, si		;movimientos restantes
+   
+   call printchP2
       
    updateBoardP2_end:
    
