@@ -1,7 +1,7 @@
 section .note.GNU-stack noalloc noexec nowrite progbits
 section .data               
 ;Cambiar Nombre y Apellido por vuestros datos.
-developer db "_Nombre_ _Apellido_",0
+developer db "Jesus_Iglesias_Bosch",0
 
 ;Constante que también está definida en C.
 DimMatrix    equ 5 
@@ -306,7 +306,7 @@ updateBoardP2:
    call gotoxyP2
    
    mov dil, dl		;movimientos restantes
-   
+   add dil, "0"
    call printchP2
       
    updateBoardP2_end:
