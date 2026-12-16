@@ -444,19 +444,42 @@ moveCursorP2:
     
    ;mover abajo
    move_down:
-   cmp eax, DimMatrix
-   jg moveCursorP2_end
+    cmp eax, DimMatrix-1
+    jge moveCursorP2_end
    
-   add eax, 1
-   imul eax, DimMatrix
-   add eax, edx			;rax - parametro de salida
+    add eax, 1
+    imul eax, DimMatrix
+    add eax, edx			;rax - parametro de salida
    
-   jmp moveCursorP2_end
+    jmp moveCursorP2_end
    
-   ; mover 
+   ;mover izquierda
+   move_left:
+    cmp edx, 1
+    jl moveCursorP2_end
+    
+    sub edx, 1
+    imul eax, DimMatrix
+    add eax, edx			;rax - parametro de salida
    
+    jmp moveCursorP2_end
+    
+   ;mover derecha
+   move_right:
+    cmp edx, DimMatrix-1
+    jge moveCursorP2_end
+    
+    add edx, 1
+    imul eax, DimMatrix
+    add eax, edx			;rax - parametro de salida
+    
+    jmp moveCursorP2_end
 
    moveCursorP2_end:
+   
+   pop rdx
+   pop rcx
+   pop rbx
    ;restaurar el estado de los registros que se han guardado en la pila.
    
    mov rsp, rbp
