@@ -732,7 +732,42 @@ checkEndP2:
    mov  rbp, rsp
    ;guardar el estado de los registros que se modifican en esta 
    ;subrutina y que no se utilizan para devolver valores.  
+   push rbx
+   push rcx
+   push r8
+   push r9
    
+   mov r8, 0		;contador elementos matriz
+   mov r9, 1 		;contador elementos matriz +1
+   
+   cmp rsi, 0
+   je no_moves_left
+   
+   matrix_loop:
+   
+    mov ebx, [rdi + r8]		;valor posicion p
+    mov ecx, [rdi + r9]		;valor posicion p + 1
+    
+    cmp ebx, ecx
+    jge 
+   
+    inc r8
+    inc r9
+   
+    cmp r9, SizeMatrix
+    jl matrix_loop
+   
+    mov al, 4
+
+   ;matriz no ordenada
+   matrix_not_ordered:
+    mov al, 1
+    jmp checkEndP2_end
+   
+   ;no movimientos restantes
+   no_moves_left:
+    mov al, 3
+    jmp checkEndP2_end
    
    
    checkEndP2_end:
