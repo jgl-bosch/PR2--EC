@@ -745,11 +745,11 @@ checkEndP2:
    
    matrix_loop:
    
-    mov ebx, [rdi + r8]		;valor posicion p
-    mov ecx, [rdi + r9]		;valor posicion p + 1
+    mov bl, BYTE[rdi + r8]		;valor posicion p
+    mov cl, BYTE[rdi + r9]		;valor posicion p + 1
     
-    cmp ebx, ecx
-    jge 
+    cmp bl, cl
+    jge matrix_not_ordered
    
     inc r8
     inc r9
@@ -758,6 +758,7 @@ checkEndP2:
     jl matrix_loop
    
     mov al, 4
+    jmp checkEndP2_end
 
    ;matriz no ordenada
    matrix_not_ordered:
@@ -771,6 +772,10 @@ checkEndP2:
    
    
    checkEndP2_end:
+   pop r9
+   pop r8
+   pop rcx
+   pop rbx
    ;restaurar el estado de los registros que se han guardado en la pila. 
    
    mov rsp, rbp
