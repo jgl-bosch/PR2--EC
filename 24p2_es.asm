@@ -653,10 +653,43 @@ moveTileP2:
    mov  rbp, rsp
    ;guardar el estado de los registros que se modifican en esta 
    ;subrutina y que no se utilizan para devolver valores.  
+   push rbx
+   push rcx
+   push r8
    
+   mov r8, rsi		;posicion memoria matriz
    
+   ;comprobar espacio vacio
+   call searchSpaceNextToP2
+   
+   cmp rax, SizeMatrix		;rax - posicion espacio
+   je no_move_tile
+   
+   ;valores posiciones
+   mov cl, BYTE[r8 + rdi]		;valor posicion del cursor
+   
+   mov r8, rsi
+   mov bl, BYTE[r8 + rax]		;valor espacio vacio
+   
+   ;cambio de posiciones
+   mov r8, rsi
+   mov BYTE[r8 + rdi], bl
+   
+   mov r8, rsi
+   mov BYTE[r8 + rax], cl
+
+   mov al, dl		;rax - parametro de salida
+   
+   jmp moveTileP2_end
+   
+   ;no se mueve
+   no_move_tile:
+   mov al, 2		;rax - parametro de salida
    
    moveTileP2_end:
+   pop r8
+   pop rcx
+   pop rbx
    ;restaurar el estado de los registros que se han guardado en la pila.
    
    mov rsp, rbp
