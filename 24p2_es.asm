@@ -258,6 +258,9 @@ updateBoardP2:
    push rdx
    push r8
    push r9
+   push r10
+   push rdi
+   push rsi
    
    mov rcx, rdi		;direccion  de la matriz
    mov edx, esi		;moviminetos que quedan para ordenar
@@ -311,6 +314,9 @@ updateBoardP2:
       
    updateBoardP2_end:
    
+   pop rsi
+   pop rdi
+   pop r10
    pop r9
    pop r8
    pop rdx
@@ -354,6 +360,7 @@ posCurScreenP2:
    
    mov eax, edi
    mov ecx, DimMatrix
+   xor edx, edx
    div ecx		;eax/ecx - eax cociente edx resto
    
    ;rows
@@ -525,6 +532,8 @@ searchSpaceNextToP2:
    push rdx
    push r8
    push r9
+   push rdi
+   push rsi
    
    mov rbx, rsi		;posicion original memoria matriz
    
@@ -609,6 +618,8 @@ searchSpaceNextToP2:
    
   
    searchSpaceNextToP2_end:
+    pop rsi
+    pop rdi
     pop r9
     pop r8
     pop rdx
@@ -736,17 +747,21 @@ checkEndP2:
    push rcx
    push r8
    push r9
+   push r10
    
    mov r8, 0		;contador elementos matriz
    mov r9, 1 		;contador elementos matriz +1
+   mov r10, rdi		;posicion original memoria
    
    cmp rsi, 0
-   je no_moves_left
+   jle no_moves_left
    
    matrix_loop:
    
-    mov bl, BYTE[rdi + r8]		;valor posicion p
-    mov cl, BYTE[rdi + r9]		;valor posicion p + 1
+    mov bl, BYTE[r10 + r8]		;valor posicion p
+    
+    mov r10, rdi
+    mov cl, BYTE[r10 + r9]		;valor posicion p + 1
     
     cmp bl, cl
     jge matrix_not_ordered
@@ -754,7 +769,7 @@ checkEndP2:
     inc r8
     inc r9
    
-    cmp r9, SizeMatrix
+    cmp r9, SizeMatrix-1
     jl matrix_loop
    
     mov al, 4
@@ -772,6 +787,7 @@ checkEndP2:
    
    
    checkEndP2_end:
+   pop r10
    pop r9
    pop r8
    pop rcx
